@@ -357,8 +357,8 @@ async def on_button(update: Update, context: ContextTypes.DEFAULT_TYPE):
 
 
 def running_version() -> str:
-    sha = os.getenv("RAILWAY_GIT_COMMIT_SHA", "")[:7] or "local"
-    msg = os.getenv("RAILWAY_GIT_COMMIT_MESSAGE", "").splitlines()[0:1]
+    sha = (os.getenv("RAILWAY_GIT_COMMIT_SHA") or os.getenv("BOT_VERSION") or "")[:7] or "local"
+    msg = (os.getenv("RAILWAY_GIT_COMMIT_MESSAGE") or os.getenv("BOT_VERSION_MESSAGE") or "").splitlines()[0:1]
     return f"{sha} {msg[0] if msg else ''}".strip()
 
 

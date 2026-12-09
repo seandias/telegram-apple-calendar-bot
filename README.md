@@ -77,6 +77,16 @@ python bot.py
 ```
 Then open your bot in Telegram and send `/start`.
 
+## Free hosting on Google Cloud (recommended)
+
+Google Cloud's free tier includes one small server (e2-micro) in us-west1, us-central1 or us-east1 at no charge. The bot runs there 24/7, whether or not your computer is on.
+
+1. Sign up at cloud.google.com/free (it asks for a card to verify you; staying within the free tier costs nothing).
+2. Build the setup file: `bash deploy/gcp/build.sh` (creates `dist/setup-calbot.sh` with the current code inside).
+3. Open shell.cloud.google.com, upload `setup-calbot.sh` (⋮ menu, Upload), and run `bash setup-calbot.sh`. It asks for your bot token and Apple app password, creates the free server, installs the bot as a service that restarts itself, and sets a $1 budget alert.
+
+To update later, build a new file and run it the same way; answer Y to keep your settings.
+
 ## Keeping it running
 
 The bot only works while `python bot.py` is running somewhere.
